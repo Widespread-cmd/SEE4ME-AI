@@ -1,60 +1,103 @@
 # SEE4ME AI
+### See More. Understand More. Do More.
 
-SEE4ME can use Gemini (the default) or OpenAI to recognize spoken commands in
-English, French, or Spanish and describe a captured image. Provider API keys
-stay in the local Node server and are never placed in browser code.
+**An intelligent multilingual visual-assistance assistant for blind and low-vision people.**
 
-## Setup
+SEE4ME AI is an AI-powered assistive technology project designed to help blind and low-vision people access visual information through artificial intelligence, computer vision and voice interaction.
 
-1. Install Node.js 22 or newer.
-2. Create an API key for your chosen provider:
-   - Gemini: [Google AI Studio](https://aistudio.google.com/apikey)
-   - OpenAI: [OpenAI API keys](https://platform.openai.com/api-keys)
-3. In this folder, copy `.env.example` to `.env` and keep it private. Gemini is
-   the default. To use OpenAI, add these settings to `.env`:
+Our mission is to reduce everyday information barriers and promote greater independence, confidence and inclusion.
 
-   ```dotenv
-   AI_PROVIDER=openai
-   OPENAI_API_KEY=your_openai_api_key
-   OPENAI_TRANSCRIPTION_MODEL=gpt-transcribe
-   OPENAI_COMMAND_MODEL=gpt-6.2-astra
-   OPENAI_VISION_MODEL=gpt-6.2-astra
+## The Problem
+
+Blind and low-vision people often depend on others to perform everyday tasks involving visual information, such as identifying money, understanding their surroundings and accessing printed information.
+
+SEE4ME AI aims to make this information more accessible through spoken AI assistance.
+
+## Current Prototype Features
+
+- **Visual Assistance:** Camera-based image capture and AI-powered descriptions of surroundings.
+- **Naira Recognition:** Initial successful testing of Nigerian Naira denomination recognition.
+- **Voice Interaction:** Voice commands for interacting with the assistant.
+- **Spoken Responses:** AI-generated responses delivered through speech.
+- **AI Provider Integration:** Multiple AI service providers with fallback mechanisms to improve availability.
+
+## Development Goals
+
+- Improved natural-language understanding.
+- Reading printed materials and documents.
+- Expanded Nigerian language support, including Yoruba, Igbo, Hausa and Nigerian Pidgin.
+- Improved contextual conversations and follow-up questions.
+- Accessibility testing with blind and low-vision users.
+
+These are development goals and are not all fully implemented or validated yet.
+
+## Technology
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Artificial Intelligence APIs
+- Computer Vision
+- Speech Recognition
+- Text-to-Speech
+
+## Running the Project
+
+### Requirements
+- Node.js 22 or newer.
+- An API key for a supported AI provider.
+- A modern web browser with camera and microphone permissions.
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Widespread-cmd/SEE4ME-AI.git
    ```
 
-   OpenAI API usage is billed separately from a ChatGPT subscription. Existing
-   Gemini settings can remain in `.env`; `AI_PROVIDER` selects the provider.
-4. Open a terminal in this folder and run:
+2. Enter the project directory:
 
-   ```powershell
-   npm.cmd start
+   ```bash
+   cd SEE4ME-AI
    ```
 
-5. Open <http://localhost:3000>.
+3. Configure your local `.env` file with the required AI provider credentials and settings.
 
-When the page loads, SEE4ME requests microphone access. If you grant permission,
-it says “Ready to serve,” then listens in up-to-seven-second segments and
-handles voice commands in English, French, or Spanish. If access is denied or
-unavailable, use **Enable Voice Mode** to try again after resolving the browser
-permission or HTTPS/localhost requirement. Supported commands include
-starting/stopping the camera, taking a photo, describing the surroundings,
-repeating the last description, asking for help, and saying “stop listening.”
-Press **Disable Voice Mode** at any time to stop.
+4. Start the application:
 
-While voice mode is enabled, each recorded audio segment is sent to the
-configured provider automatically. With OpenAI, each voice segment is
-transcribed and then classified as a command. A photo is sent only when you
-request a description. The selected provider processes the media to answer.
-AI descriptions can be incorrect or incomplete; do not rely on them for
-safety-critical decisions.
+   ```bash
+   npm start
+   ```
 
-Camera and microphone access require `localhost` or HTTPS and browser
-permission. If you change the API key or model settings, restart the server.
-AI errors display an HTTP status and, when available, a reference ID. A 503
-configuration message identifies the missing provider API key; add the
-appropriate key to `.env` and restart the server. An upstream provider HTTP 503
-may be returned to the browser as HTTP 502; use the displayed reference ID to
-find the matching `ai_request_failed` JSON entry in the server output. That
-entry includes provider status and error code without logging the API key or
-media.
+5. Open:
 
-Run the focused server tests with `npm test`.
+   `http://localhost:3000`
+
+### Testing
+
+Run the available server tests:
+
+```bash
+npm test
+```
+
+## Accessibility and Responsible AI
+
+SEE4ME AI is being developed with a voice-first approach to accessibility.
+
+Our development priorities include:
+- Clear spoken feedback.
+- Simple voice interaction.
+- Accessible interface design.
+- Privacy-conscious handling of API credentials.
+- Testing with intended users.
+
+AI-generated descriptions may be inaccurate or incomplete. The prototype should not be relied upon for safety-critical decisions or independent navigation.
+
+## Our Vision
+
+We envision an affordable, inclusive and dependable assistive technology solution that helps blind and low-vision people interact with the world more independently.
+
+**SEE4ME AI — See More. Understand More. Do More.**
