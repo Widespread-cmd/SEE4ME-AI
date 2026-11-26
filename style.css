@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  color: #55d6be;
+  font-size: 32px;
+}
+
+.tagline {
+  color: #c5d0df;
+  margin-bottom: 30px;
+}
+
+.panel {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+  background: #1c293b;
+  border-radius: 16px;
+}
+
+video,
+#capturedImage {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 15px;
+  background: #080d15;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #55d6be;
+  color: #10202b;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:focus {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+#status {
+  margin-top: 18px;
+  color: #55d6be;
+  min-height: 24px;
+}
+
+#capturedImage {
+  display: none;
+}
+
+#capturedImage.visible {
+  display: block;
+}
+
+.vision-section {
+  margin-top: 20px;
+}
+
+.privacy-note {
+  color: #c5d0df;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.language-control {
+  margin: 20px 0;
+  text-align: left;
+}
+
+.language-control label {
+  display: block;
+  margin-bottom: 8px;
+  color: #55d6be;
+  font-weight: 700;
+}
+
+.language-control select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px;
+  border: 2px solid #55d6be;
+  border-radius: 10px;
+  background: #101827;
+  color: white;
+  font-size: 16px;
+}
+
+.language-control select:focus {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "see4me-visual-assistant",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test server.test.js"
+  }
+}
